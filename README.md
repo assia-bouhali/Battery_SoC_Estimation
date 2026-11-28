@@ -39,7 +39,7 @@ Results/    figures et tableaux générés par les scripts
 | `step03_data_preprocessing.m` | Contrôle qualité, période d'échantillonnage | fait |
 | `step04_ocv_analysis.m` | Périodes de repos et stabilité de la tension (essai OCV) | fait |
 | `step05_spectral_analysis.m` | Ré-échantillonnage à 1 Hz, FFT des profils, spectrogramme | fait |
-| step06 | Filtrage numérique FIR / IIR | à faire |
+| `step06_filtering.m` | Filtre passe-bas FIR et IIR (fc = 1 mHz) sur la tension | fait |
 | step07 | Courbe OCV → SoC | à faire |
 | step08 | SoC par comptage de Coulomb | à faire |
 | step09 | SoC par filtre de Kalman | à faire |
