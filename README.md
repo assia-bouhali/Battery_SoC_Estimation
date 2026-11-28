@@ -38,7 +38,7 @@ Results/    figures et tableaux générés par les scripts
 | `step02_data_visualization.m` | Tension, courant, température en fonction du temps | fait |
 | `step03_data_preprocessing.m` | Contrôle qualité, période d'échantillonnage | fait |
 | `step04_ocv_analysis.m` | Périodes de repos et stabilité de la tension (essai OCV) | fait |
-| step05 | FFT et spectrogramme | à faire |
+| `step05_spectral_analysis.m` | Ré-échantillonnage à 1 Hz, FFT des profils, spectrogramme | fait |
 | step06 | Filtrage numérique FIR / IIR | à faire |
 | step07 | Courbe OCV → SoC | à faire |
 | step08 | SoC par comptage de Coulomb | à faire |
