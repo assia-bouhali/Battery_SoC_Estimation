@@ -1,0 +1,16 @@
+# Données brutes : trop lourdes pour GitHub, le lien est donné dans README.md
+Dataset/**/*.xlsx
+
+# Fichier intermédiaire recréé par step01_data_import.m
+Dataset/*.mat
+
+# Fichiers temporaires MATLAB / Simulink
+*.asv
+*.autosave
+*.slxc
+slprj/
+codegen/
+
+# Windows / macOS
+Thumbs.db
+.DS_Store
