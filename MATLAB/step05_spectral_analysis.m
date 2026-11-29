@@ -2,7 +2,8 @@
 % Ce qu'on fait ici :
 %   1. Rendre le pas de temps CONSTANT (1 mesure par seconde).
 %   2. Calculer la FFT du courant et de la tension pour chaque profil.
-%   3. Tracer le spectrogramme de tout l'essai.
+%   3. Résolution fréquentielle et effet de la fenêtre (rectangulaire / Hamming).
+%   4. Tracer le spectrogramme de tout l'essai.
 
 clc; clear; close all;
 
@@ -112,7 +113,63 @@ sgtitle('FFT des 3 profils de conduite');
 drawnow;
 exportgraphics(fig2, fullfile(p.figures, 'step05_fft_profiles.png'));
 
-%% 5. Spectrogramme
+%% 5. Résolution fréquentielle et fenêtres
+% On prend le courant du profil DST.
+idx = (t >= profileStart(1)*3600) & (t <= profileEnd(1)*3600);
+x = I(idx) - mean(I(idx));
+N = numel(x);
+
+% --- Résolution fréquentielle ---
+% Écart entre deux fréquences voisines de la TFD : Δf = Fs / N.
+% Plus on observe longtemps (N grand), plus la résolution est fine.
+df = Fs / N;
+disp(' ');
+disp('===== RÉSOLUTION FRÉQUENTIELLE (DST) =====');
+disp(['N = ' num2str(N) ' échantillons  ->  Δf = Fs/N = ' num2str(df*1000, '%.3f') ' mHz']);
+
+% --- Fenêtre rectangulaire contre fenêtre de Hamming ---
+% Couper le signal "net" (fenêtre rectangulaire) crée des lobes secondaires :
+% de l'énergie "fuit" entre les raies du spectre.
+% La fenêtre de Hamming adoucit les bords du morceau : les lobes secondaires
+% sont plus bas, donc le spectre est plus lisible (meilleure dynamique).
+wRect = ones(N, 1);       % rectangulaire = on ne change rien
+wHamm = hamming(N);       % Hamming
+
+Xr = fft(x .* wRect);
+Xh = fft(x .* wHamm);
+
+% On divise par la somme de la fenêtre (au lieu de N) pour garder
+% la bonne amplitude : la fenêtre de Hamming "réduit" le signal.
+ampR = abs(Xr(1:N/2)) / sum(wRect) * 2;
+ampH = abs(Xh(1:N/2)) / sum(wHamm) * 2;
+f = (0:N/2-1)' * Fs / N;
+
+% Affichage en dB par rapport au plus grand pic (0 dB = pic le plus haut)
+dBR = 20*log10(ampR / max(ampR));
+dBH = 20*log10(ampH / max(ampH));
+
+fig4 = figure;
+plot(f*1000, dBR, 'r');
+hold on;
+plot(f*1000, dBH, 'b');
+hold off;
+xlim([0 20]);
+ylim([-80 5]);
+xlabel('Fréquence (mHz)');
+ylabel('Amplitude relative (dB)');
+legend('Fenêtre rectangulaire', 'Fenêtre de Hamming', 'Location', 'northeast');
+title('Effet de la fenêtre - courant du profil DST');
+grid on;
+drawnow;
+exportgraphics(fig4, fullfile(p.figures, 'step05_windows.png'));
+
+% Niveau ENTRE les raies (à mi-chemin entre 5,56 et 8,33 mHz) :
+% c'est là que les lobes secondaires se voient.
+[~, iEntre] = min(abs(f - 0.00694));
+disp(['Entre deux raies (6,94 mHz) : rectangulaire ' num2str(dBR(iEntre), '%.0f') ...
+      ' dB,  Hamming ' num2str(dBH(iEntre), '%.0f') ' dB']);
+
+%% 6. Spectrogramme
 % Le spectrogramme découpe le signal en morceaux de 10 min (600 s),
 % fait une FFT sur chaque morceau, et affiche tout en couleur :
 %   axe horizontal = temps, axe vertical = fréquence, couleur = puissance.
@@ -131,7 +188,7 @@ title('Spectrogramme de la tension');
 drawnow;
 exportgraphics(fig3, fullfile(p.figures, 'step05_spectrograms.png'));
 
-%% 6. Sauvegarde pour l'étape suivante (filtrage)
+%% 7. Sauvegarde pour l'étape suivante (filtrage)
 save(p.matFile, 't', 'I', 'V', 'Fs', '-append');
 disp(' ');
 disp('Signaux à 1 Hz sauvegardés dans battery_data.mat');
