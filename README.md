@@ -40,7 +40,7 @@ Results/    figures et tableaux générés par les scripts
 | `step04_ocv_analysis.m` | Périodes de repos et stabilité de la tension (essai OCV) | fait |
 | `step05_spectral_analysis.m` | Ré-échantillonnage à 1 Hz, FFT des profils, spectrogramme | fait |
 | `step06_filtering.m` | Filtre passe-bas FIR et IIR (fc = 1 mHz) sur la tension | fait |
-| step07 | Courbe OCV → SoC | à faire |
+| `step07_ocv_soc_curve.m` | Courbe OCV = f(SoC) et capacité, à partir de l'essai à 0,05 A | fait |
 | step08 | SoC par comptage de Coulomb | à faire |
 | step09 | SoC par filtre de Kalman | à faire |
 
