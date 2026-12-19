@@ -25,7 +25,7 @@ Dataset/
 
 ```
 MATLAB/     scripts, à lancer dans l'ordre
-Simulink/   modèles Simulink (à venir)
+Simulink/   modèles Simulink (filtrage FIR/IIR, comptage de Coulomb)
 FPGA/       code VHDL (à venir)
 Results/    figures et tableaux générés par les scripts
 ```
@@ -44,6 +44,7 @@ Results/    figures et tableaux générés par les scripts
 | `step08_coulomb_counting.m` | SoC par comptage de Coulomb, vérification, défauts (départ faux, offset) | fait |
 | `step09_kalman_filter.m` | SoC par filtre de Kalman (modèle OCV + R0), testé contre les défauts de step08 | fait |
 | `step10_quantization.m` | Quantification : mesures sur B bits (arrondi / troncature) et coefficients des filtres | fait |
+| `step11_simulink_prep.m` + `step11_simulink_compare.m` | Modèles Simulink `step11_filtrage.slx` et `step11_coulomb.slx`, comparés aux résultats MATLAB | fait |
 
 ## Utilisation
 
